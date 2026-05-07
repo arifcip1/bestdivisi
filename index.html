@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Division Announcement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #180406;
+      --bg-2: #050203;
+      --bg-3: #2b070c;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5dc;
+      --muted: rgba(245, 245, 220, 0.84);
+      --gold: #d4af37;
+      --maroon: #800000;
+      --pink: #fb7185;
+      --teal: #2dd4bf;
+      --blue: #60a5fa;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Montserrat, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.15), transparent 30%),
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.06), transparent 18%),
+        radial-gradient(circle at 80% 25%, rgba(128, 0, 0, 0.24), transparent 24%),
+        linear-gradient(180deg, var(--bg-3), var(--bg-1) 40%, var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      background-image:
+        radial-gradient(circle at 12px 12px, rgba(255,255,255,0.12) 2px, transparent 2.5px),
+        radial-gradient(circle at 36px 36px, rgba(255,255,255,0.08) 1.5px, transparent 2px);
+      background-size: 72px 72px, 84px 84px;
+      opacity: 0.35;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 92%);
+    }
+
+    body::after {
+      background: radial-gradient(circle at 50% 50%, transparent 0 55%, rgba(0,0,0,0.35) 100%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+    }
+
+    .frame {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .section-inner {
+      padding: clamp(20px, 4vw, 40px);
+    }
+
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 18px;
+      font-family: Cinzel, serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .section-title::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .hero-section {
+      min-height: 88vh;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(212,175,55,0.16), transparent 30%),
+        radial-gradient(circle at 10% 0%, rgba(128,0,0,0.42), transparent 30%),
+        linear-gradient(180deg, rgba(15, 0, 4, 0.96), rgba(3, 1, 2, 0.98));
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+      min-height: calc(88vh - 48px);
+    }
+
+    .announcement-copy {
+      padding: 12px 0;
+      animation: fadeDown 1s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.25);
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 16px rgba(212,175,55,0.8);
+    }
+
+    .hero-copy h1 {
+      margin: 18px 0 10px;
+      font-family: Cinzel, serif;
+      font-size: clamp(2.7rem, 7vw, 6.2rem);
+      line-height: 0.92;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff9d7, #d4af37 55%, #7d5d00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-wrap: balance;
+      text-shadow: 0 0 26px rgba(212,175,55,0.18);
+    }
+
+    .hero-copy .support {
+      margin: 0;
+      max-width: 16ch;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      letter-spacing: 0.05em;
+      color: rgba(245,245,220,0.9);
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      max-width: 65ch;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .winner-spotlight {
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 20%, rgba(212,175,55,0.16), transparent 30%), rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,175,55,0.2);
+      position: relative;
+      z-index: 3;
+    }
+
+    .photo-ring {
+      position: relative;
+      width: min(85vw, 360px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(212,175,55,0.95), rgba(128,0,0,0.9));
+      box-shadow:
+        0 0 0 12px rgba(212,175,55,0.08),
+        0 0 50px rgba(212,175,55,0.35),
+        inset 0 0 18px rgba(255,255,255,0.25);
+      animation: floatPulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .photo-ring::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,175,55,0.22);
+      filter: blur(1px);
+    }
+
+    .winner-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 6px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.12);
+    }
+
+    .winner-tag {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(212,175,55,0.22);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .winner-tag strong {
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .spotlight-name-wrap {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .gold-line {
+      width: min(260px, 48vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.95), transparent);
+    }
+
+    .winner-name {
+      margin: 0;
+      font-family: Cinzel, serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #fef3c7;
+      text-shadow: 0 0 20px rgba(212,175,55,0.16);
+    }
+
+    .winner-subtitle {
+      margin: 0;
+      max-width: 42ch;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .content-section {
+      border-radius: 30px;
+    }
+
+    .content-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .achievement-card {
+      position: relative;
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(212,175,55,0.22);
+      backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      min-height: 170px;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212,175,55,0.46);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .achievement-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(212,175,55,0.2), rgba(128,0,0,0.12));
+      border: 1px solid rgba(212,175,55,0.28);
+      color: var(--gold);
+      font-size: 1.35rem;
+    }
+
+    .achievement-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff1c1;
+    }
+
+    .achievement-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .story-line {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      line-height: 1.8;
+      border-radius: 14px;
+    }
+
+    .team-section {
+      margin-top: 6px;
+    }
+
+    .team-hero {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .leader-box {
+      display: grid;
+      justify-items: center;
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(212,175,55,0.22);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .leader-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.22);
+    }
+
+    .avatar-gold {
+      width: 92px;
+      height: 92px;
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-family: Cinzel, serif;
+      font-size: 2rem;
+      color: #fff3c4;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.28), rgba(212,175,55,0.18) 45%, rgba(128,0,0,0.25) 100%);
+      box-shadow: 0 0 28px rgba(212,175,55,0.2);
+    }
+
+    .leader-box h3 {
+      margin: 0;
+      font-family: Cinzel, serif;
+      letter-spacing: 0.08em;
+      font-size: 1.4rem;
+      color: #fff1c1;
+    }
+
+    .role {
+      margin: 8px 0 0;
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .team-summary {
+      padding: 20px 22px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(128,0,0,0.3), rgba(255,255,255,0.05));
+      border: 1px solid rgba(212,175,55,0.18);
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .member-item {
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,175,55,0.16);
+      color: var(--text);
+      text-align: center;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .member-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212,175,55,0.45);
+      background: rgba(128,0,0,0.32);
+      box-shadow: 0 16px 28px rgba(0,0,0,0.2);
+    }
+
+    .member-name {
+      font-weight: 700;
+      color: #fff0c9;
+    }
+
+    .member-note {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .team-photo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid rgba(212,175,55,0.18);
+      background: rgba(255,255,255,0.04);
+      min-height: 100%;
+    }
+
+    .team-photo-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+    }
+
+    .team-photo-overlay {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.52);
+      border: 1px solid rgba(212,175,55,0.22);
+      backdrop-filter: blur(10px);
+      color: #fff1c1;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .section-animate {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .section-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .floating-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* ensure confetti/float layers don't cover content */
+    .confetti-layer,
+    .float-layer,
+    #confettiLayer,
+    #floatLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.28;
+      animation: driftUp linear infinite;
+    }
+
+    @keyframes driftUp {
+      from { transform: translateY(0) translateX(0); }
+      to { transform: translateY(-110vh) translateX(30px); }
+    }
+
+    @media (min-width: 1025px) {
+      .winner-spotlight {
+        display: grid !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .team-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .achievement-grid,
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-section {
+        min-height: auto;
+        border-radius: 26px;
+      }
+
+      .section-title::before,
+      .section-title::after {
+        width: 28px;
+      }
+
+      .winner-name {
+        letter-spacing: 0.14em;
+      }
+    }
+  </style>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+  <div class="page">
+    <main class="frame">
+      <section class="section hero-section section-animate" id="revealSection">
+        <div class="section-inner hero-grid">
+          <div class="announcement-copy hero-copy">
+              <div class="eyebrow"><span class="dot"></span> UKM-FT EECOM ANNOUNCEMENT</div>
+              <h1>CONGRATULATIONS!</h1>
+              <p class="support">This Quarter's Best Division is...</p>
+              <p class="hero-note">
+                Let's celebrate the amazing dedication, teamwork, and creativity of our <strong>ENTREPRENEURSHIP</strong> division! 🎉 They crushed it this quarter and proved why they deserve this recognition from UKM-FT EECOM. Big round of applause! 👏
+              </p>
+          </div>
+
+          <div class="winner-spotlight section-animate" id="winnerCard" role="button" tabindex="0" aria-label="Pemenang Best Division">
+            <div class="photo-ring">
+              <img class="winner-photo" src="IMG_4411.jpg" alt="Foto tim Entrepreneurship" />
+            </div>
+            <div class="winner-tag"><strong>Winner:</strong> Division Entrepreneurship</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section content-section section-animate" id="achievementSection">
+        <div class="section-inner content-grid">
+          <div>
+            <div class="section-title">Achievements</div>
+            <div class="achievement-grid">
+              <article class="achievement-card">
+                <div class="achievement-icon">💰</div>
+                <h3>Profit Catalyst</h3>
+                <p>Berhasil melampaui target pendanaan mandiri UKM lewat program kreatif.</p>
+              </article>
+              <article class="achievement-card">
+                <div class="achievement-icon">⚙️</div>
+                <h3>Workflow Mastery</h3>
+                <p>Koordinasi alur kerja yang solid dan eksekusi program tepat waktu.</p>
+              </article>
+              <article class="achievement-card">
+                <div class="achievement-icon">🚀</div>
+                <h3>Economic Pioneer</h3>
+                <p>Inovasi dalam menciptakan peluang kemandirian ekonomi bagi UKM-FT EECOM.</p>
+              </article>
+            </div>
+            <div class="story-line">
+              Thanks so much to everyone in <strong>ENTREPRENEURSHIP</strong> for the hard work and hustle! Keep up the amazing energy and keep inspiring us all! 💪
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section content-section section-animate team-section" id="teamSection">
+        <div class="section-inner">
+          <div class="section-title">Meet The Team</div>
+          <div class="team-hero">
+            <div class="leader-box">
+              <div class="avatar-gold">R</div>
+              <h3>Rehan</h3>
+              <p class="role">CO Divisi</p>
+              <div class="team-summary">
+                <strong style="color:#fff1c1;">Coordinator Spotlight</strong><br />
+                Rehan memimpin tim dengan ritme kerja yang rapi, penuh dukungan, dan tetap ringan dalam komunikasi.
+              </div>
+            </div>
+            <div class="team-photo-card">
+              <img src="image.png" alt="Foto anggota ENTREPRENEURSHIP" />
+              <div class="team-photo-overlay">
+                ENTREPRENEURSHIP united: solid, confident, and ready to keep crushing their goals! 🚀
+              </div>
+            </div>
+          </div>
+
+          <div class="members-grid">
+            <div class="member-item"><span class="member-name">Nama Anggota 1</span><span class="member-note">Silakan ganti sesuai data asli</span></div>
+            <div class="member-item"><span class="member-name">Nama Anggota 2</span><span class="member-note">Silakan ganti sesuai data asli</span></div>
+            <div class="member-item"><span class="member-name">Nama Anggota 3</span><span class="member-note">Silakan ganti sesuai data asli</span></div>
+            <div class="member-item"><span class="member-name">Nama Anggota 4</span><span class="member-note">Silakan ganti sesuai data asli</span></div>
+            <div class="member-item"><span class="member-name">Nama Anggota 5</span><span class="member-note">Silakan ganti sesuai data asli</span></div>
+            <div class="member-item"><span class="member-name">Nama Anggota 6</span><span class="member-note">Silakan ganti sesuai data asli</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function burstConfetti(opts = {}) {
+      if (!window.confetti) return;
+      confetti(Object.assign({
+        particleCount: 140,
+        spread: 72,
+        origin: { y: 0.2 }
+      }, opts));
+    }
+
+    function createFloatingElements() {
+      const layer = document.getElementById('floatLayer');
+      const particleCount = 20;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = 6 + Math.random() * 16;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.background = i % 2 === 0 ? 'rgba(212,175,55,0.45)' : 'rgba(128,0,0,0.38)';
+        particle.style.animationDuration = `${12 + Math.random() * 16}s`;
+        particle.style.animationDelay = `${Math.random() * -10}s`;
+        layer.appendChild(particle);
+      }
+    }
+
+    function revealOnScroll() {
+      const sections = document.querySelectorAll('.section-animate');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(section => section.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      sections.forEach(section => observer.observe(section));
+    }
+
+    const winnerCard = document.getElementById('winnerCard');
+    winnerCard.addEventListener('mouseenter', () => {
+      burstConfetti({ particleCount: 50, spread: 42, scalar: 0.65 });
+    });
+    winnerCard.addEventListener('click', () => {
+      burstConfetti({ particleCount: 280, spread: 140 });
+    });
+    winnerCard.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        winnerCard.click();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      createFloatingElements();
+      revealOnScroll();
+      setTimeout(() => burstConfetti({ particleCount: 240, spread: 110, origin: { y: 0.15 } }), 420);
+      setTimeout(() => burstConfetti({ particleCount: 90, spread: 60, origin: { y: 0.32 } }), 900);
+    });
+  </script>
+</body>
+</html>
